@@ -1,56 +1,49 @@
 {
-  "source": "Public GitHub repos with a CLAUDE.md file (agent instructions), scanned with OneShot's project check",
-  "scannedAt": "2026-12-01",
-  "repos": 200,
+  "source": "Public GitHub repos with a CLAUDE.md file (agent instructions), scanned with Qurren's project check",
+  "scannedAt": "2026-12-07",
+  "repos": 199,
   "note": "Counts only. Repos were shallow-cloned, scanned and deleted. A repo counts once per value.",
   "withAnything": {
-    "repos": 132,
-    "pct": 66
+    "repos": 130,
+    "pct": 65.3
   },
   "retiredModel": {
-    "repos": 21,
-    "pct": 10.5
+    "repos": 19,
+    "pct": 9.5
   },
   "retiringModel": {
-    "repos": 9,
-    "pct": 4.5
+    "repos": 10,
+    "pct": 5
   },
   "oldAction": {
-    "repos": 100,
-    "pct": 50
+    "repos": 102,
+    "pct": 51.3
   },
   "oldRuntime": {
-    "repos": 51,
-    "pct": 25.5
+    "repos": 50,
+    "pct": 25.1
   },
   "top": [
     {
       "kind": "action",
       "found": "actions/checkout@v4",
       "current": "actions/checkout@v7",
-      "repos": 86,
-      "pct": 43
+      "repos": 89,
+      "pct": 44.7
     },
     {
       "kind": "action",
       "found": "actions/setup-node@v4",
       "current": "actions/setup-node@v7",
-      "repos": 36,
-      "pct": 18
+      "repos": 40,
+      "pct": 20.1
     },
     {
       "kind": "action",
       "found": "actions/upload-artifact@v4",
       "current": "actions/upload-artifact@v7",
-      "repos": 31,
-      "pct": 15.5
-    },
-    {
-      "kind": "runtime",
-      "found": "node-version 20",
-      "current": "node-version: 26",
-      "repos": 19,
-      "pct": 9.5
+      "repos": 32,
+      "pct": 16.1
     },
     {
       "kind": "runtime",
@@ -60,23 +53,23 @@
       "pct": 8
     },
     {
-      "kind": "model",
-      "found": "claude-haiku-4-5",
-      "current": "claude-haiku-5-5",
-      "repos": 14,
-      "pct": 7
-    },
-    {
       "kind": "action",
       "found": "actions/setup-python@v5",
       "current": "actions/setup-python@v7",
-      "repos": 14,
-      "pct": 7
+      "repos": 16,
+      "pct": 8
     },
     {
-      "kind": "model",
-      "found": "gpt-4o-mini",
-      "current": "gpt-6.2-astra",
+      "kind": "runtime",
+      "found": "node-version 20",
+      "current": "node-version: 26",
+      "repos": 15,
+      "pct": 7.5
+    },
+    {
+      "kind": "runtime",
+      "found": "node-version 24",
+      "current": "node-version: 26",
       "repos": 14,
       "pct": 7
     },
@@ -88,46 +81,53 @@
       "pct": 6.5
     },
     {
-      "kind": "runtime",
-      "found": "node-version 24",
-      "current": "node-version: 26",
-      "repos": 11,
-      "pct": 5.5
+      "kind": "model",
+      "found": "gpt-4o-mini",
+      "current": "gpt-6.2-astra",
+      "repos": 12,
+      "pct": 6
     },
     {
       "kind": "model",
-      "found": "gpt-4o",
-      "current": "gpt-6.2-astra",
+      "found": "claude-haiku-4-5",
+      "current": "claude-haiku-5-5",
       "repos": 11,
       "pct": 5.5
     },
     {
       "kind": "action",
-      "found": "docker/login-action@v3",
-      "current": "docker/login-action@v4",
+      "found": "actions/cache@v4",
+      "current": "actions/cache@v6",
       "repos": 10,
       "pct": 5
-    },
-    {
-      "kind": "action",
-      "found": "docker/setup-buildx-action@v3",
-      "current": "docker/setup-buildx-action@v4",
-      "repos": 10,
-      "pct": 5
-    },
-    {
-      "kind": "action",
-      "found": "docker/build-push-action@v6",
-      "current": "docker/build-push-action@v7",
-      "repos": 9,
-      "pct": 4.5
     },
     {
       "kind": "model",
       "found": "claude-opus-5",
       "current": "claude-opus-5-5",
-      "repos": 8,
-      "pct": 4
+      "repos": 9,
+      "pct": 4.5
+    },
+    {
+      "kind": "action",
+      "found": "docker/setup-buildx-action@v3",
+      "current": "docker/setup-buildx-action@v4",
+      "repos": 9,
+      "pct": 4.5
+    },
+    {
+      "kind": "action",
+      "found": "docker/login-action@v3",
+      "current": "docker/login-action@v4",
+      "repos": 9,
+      "pct": 4.5
+    },
+    {
+      "kind": "model",
+      "found": "gpt-4o",
+      "current": "gpt-6.2-astra",
+      "repos": 9,
+      "pct": 4.5
     },
     {
       "kind": "action",
@@ -137,9 +137,17 @@
       "pct": 4
     },
     {
-      "kind": "action",
-      "found": "actions/cache@v4",
-      "current": "actions/cache@v6",
+      "kind": "model",
+      "found": "claude-sonnet-5",
+      "current": "claude-sonnet-5-5",
+      "repos": 8,
+      "pct": 4
+    },
+    {
+      "kind": "model",
+      "found": "claude-sonnet-4-5",
+      "current": "claude-sonnet-5-5",
+      "retired": true,
       "repos": 8,
       "pct": 4
     },
@@ -152,6 +160,13 @@
     },
     {
       "kind": "action",
+      "found": "actions/github-script@v7",
+      "current": "actions/github-script@v9",
+      "repos": 7,
+      "pct": 3.5
+    },
+    {
+      "kind": "action",
       "found": "actions/checkout@v3",
       "current": "actions/checkout@v7",
       "repos": 7,
@@ -159,25 +174,24 @@
     },
     {
       "kind": "action",
-      "found": "actions/checkout@v6",
-      "current": "actions/checkout@v7",
+      "found": "docker/build-push-action@v6",
+      "current": "docker/build-push-action@v7",
       "repos": 7,
       "pct": 3.5
     },
     {
-      "kind": "model",
-      "found": "claude-sonnet-5",
-      "current": "claude-sonnet-5-5",
-      "repos": 7,
-      "pct": 3.5
+      "kind": "action",
+      "found": "actions/setup-java@v4",
+      "current": "actions/setup-java@v6",
+      "repos": 6,
+      "pct": 3
     },
     {
       "kind": "model",
-      "found": "claude-sonnet-4-5",
-      "current": "claude-sonnet-5-5",
-      "retired": true,
-      "repos": 7,
-      "pct": 3.5
+      "found": "gpt-5.6-sol",
+      "current": "gpt-6.2-sol",
+      "repos": 6,
+      "pct": 3
     },
     {
       "kind": "model",
@@ -189,36 +203,15 @@
     },
     {
       "kind": "action",
-      "found": "actions/github-script@v7",
-      "current": "actions/github-script@v9",
-      "repos": 6,
-      "pct": 3
-    },
-    {
-      "kind": "model",
-      "found": "claude-sonnet-4-6",
-      "current": "claude-sonnet-5-5",
-      "repos": 6,
-      "pct": 3
-    },
-    {
-      "kind": "model",
-      "found": "claude-opus-4-8",
-      "current": "claude-opus-5-5",
-      "repos": 6,
-      "pct": 3
-    },
-    {
-      "kind": "action",
       "found": "actions/setup-go@v5",
       "current": "actions/setup-go@v7",
       "repos": 6,
       "pct": 3
     },
     {
-      "kind": "action",
-      "found": "actions/setup-java@v4",
-      "current": "actions/setup-java@v6",
+      "kind": "model",
+      "found": "gpt-5.6-luna",
+      "current": "gpt-6.2-astra",
       "repos": 5,
       "pct": 2.5
     },
@@ -230,9 +223,16 @@
       "pct": 2.5
     },
     {
+      "kind": "action",
+      "found": "actions/checkout@v6",
+      "current": "actions/checkout@v7",
+      "repos": 5,
+      "pct": 2.5
+    },
+    {
       "kind": "model",
-      "found": "gpt-5.6-sol",
-      "current": "gpt-6.2-sol",
+      "found": "claude-opus-4-8",
+      "current": "claude-opus-5-5",
       "repos": 5,
       "pct": 2.5
     },
@@ -245,60 +245,16 @@
     },
     {
       "kind": "model",
-      "found": "gpt-5.4-mini",
-      "current": "gpt-6.2-astra",
-      "repos": 5,
-      "pct": 2.5
-    },
-    {
-      "kind": "runtime",
-      "found": "node:22-alpine",
-      "current": "node:26-alpine",
-      "repos": 5,
-      "pct": 2.5
-    },
-    {
-      "kind": "model",
-      "found": "claude-sonnet-4-20250514",
-      "current": "claude-sonnet-5-5",
-      "retired": true,
-      "repos": 5,
-      "pct": 2.5
-    },
-    {
-      "kind": "model",
-      "found": "gpt-4-turbo",
+      "found": "gpt-5",
       "current": "gpt-6.2-sol",
-      "retired": true,
+      "retiring": true,
       "repos": 5,
       "pct": 2.5
     },
     {
       "kind": "model",
-      "found": "gpt-5.2",
+      "found": "gpt-6-luna",
       "current": "gpt-6.2-astra",
-      "repos": 5,
-      "pct": 2.5
-    },
-    {
-      "kind": "model",
-      "found": "gpt-5.6-luna",
-      "current": "gpt-6.2-astra",
-      "repos": 4,
-      "pct": 2
-    },
-    {
-      "kind": "action",
-      "found": "docker/build-push-action@v5",
-      "current": "docker/build-push-action@v7",
-      "repos": 4,
-      "pct": 2
-    },
-    {
-      "kind": "model",
-      "found": "gpt-3.5-turbo",
-      "current": "gpt-6.2-sol",
-      "retired": true,
       "repos": 4,
       "pct": 2
     },
@@ -306,6 +262,49 @@
       "kind": "model",
       "found": "gpt-4.1",
       "current": "gpt-6.2-astra",
+      "repos": 4,
+      "pct": 2
+    },
+    {
+      "kind": "action",
+      "found": "docker/setup-qemu-action@v3",
+      "current": "docker/setup-qemu-action@v4",
+      "repos": 4,
+      "pct": 2
+    },
+    {
+      "kind": "action",
+      "found": "actions/checkout@v2",
+      "current": "actions/checkout@v7",
+      "repos": 4,
+      "pct": 2
+    },
+    {
+      "kind": "model",
+      "found": "claude-sonnet-4-6",
+      "current": "claude-sonnet-5-5",
+      "repos": 4,
+      "pct": 2
+    },
+    {
+      "kind": "model",
+      "found": "gpt-5.4-mini",
+      "current": "gpt-6.2-astra",
+      "repos": 4,
+      "pct": 2
+    },
+    {
+      "kind": "runtime",
+      "found": "node:22-alpine",
+      "current": "node:26-alpine",
+      "repos": 4,
+      "pct": 2
+    },
+    {
+      "kind": "model",
+      "found": "claude-sonnet-4-20250514",
+      "current": "claude-sonnet-5-5",
+      "retired": true,
       "repos": 4,
       "pct": 2
     }
