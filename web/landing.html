@@ -159,7 +159,15 @@ section { padding-block: var(--sec); }
 .repo-check label { font-weight: 600; font-size: 15.5px; color: var(--ink); }
 .rc-row { display: flex; gap: 8px; padding: 6px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--raise); }
 .rc-row input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 15px var(--font-mono); padding: 0 12px; outline: none; }
-.rc-row .btn { min-height: 44px; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 650; font-size: 15px; border: 1px solid var(--line-2); cursor: pointer; }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn-ghost:disabled { opacity: .6; cursor: default; }
+.repo-check { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.repo-check label { font-weight: 500; font-size: 15px; color: var(--muted); }
+.rc-out details { border-top: 1px solid var(--line); padding-top: 10px; }
+.rc-out summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.rc-out summary::-webkit-details-marker { display: none; }
+.rc-out details ul { margin-top: 10px; }
 .rc-row:focus-within { border-color: var(--signal); }
 @media (max-width: 520px) { .rc-row { border-radius: 16px; } }
 .rc-out { margin-top: 28px; border: 1px solid var(--line-2); border-radius: 18px; background: var(--raise); padding: 20px 22px; display: grid; gap: 12px; }
@@ -736,18 +744,19 @@ footer .credits { flex-basis: 100%; font-size: 13px; color: var(--faint); }
         <p class="basis">In our benchmark, agents with Qurren were 33% cheaper and 29% faster per correct result than agents told to look things up on the web. <a href="#numbers">See the runs</a></p>
       </div>
       <div class="hero-act">
-        <form class="repo-check" id="repoCheck" autocomplete="off">
-          <label for="repoInput">Try it on a public GitHub repo. No install.</label>
-          <div class="rc-row">
-            <input id="repoInput" name="repo" type="text" inputmode="url" spellcheck="false" placeholder="github.com/owner/repo" aria-describedby="rcHint">
-            <button type="submit" class="btn">Check</button>
-          </div>
-          <p class="small" id="rcHint">Takes about 10 seconds. We read the repo, check it and delete it; nothing is stored.</p>
-        </form>
         <div class="cta">
+          <span class="mag" data-mag><a class="btn" href="#install">Install Qurren</a></span>
           <span class="cmd-line"><code>npx -y qurren@latest setup</code><button type="button" class="copy" data-copy="npx -y qurren@latest setup">Copy</button></span>
         </div>
-        <p class="small">Or install it in your agent: free, works with Claude Code, Codex, Cursor and any MCP app.</p>
+        <p class="small">Free. Works with Claude Code, Codex, Cursor and any MCP app. No account.</p>
+        <form class="repo-check" id="repoCheck" autocomplete="off">
+          <label for="repoInput">Or see what it finds in a public GitHub repo first:</label>
+          <div class="rc-row">
+            <input id="repoInput" name="repo" type="text" inputmode="url" spellcheck="false" placeholder="github.com/owner/repo" aria-describedby="rcHint">
+            <button type="submit" class="btn-ghost">Check</button>
+          </div>
+          <p class="small" id="rcHint">About 10 seconds. We read the repo, check it and delete it; nothing is stored.</p>
+        </form>
       </div>
     </div>
     <div class="rc-out" id="rcOut" hidden aria-live="polite"></div>
@@ -1883,7 +1892,7 @@ __FOOTER__
     e.preventDefault();
     const repo = parse(form.repo.value);
     if (!repo) return show('<p class="rc-sum">Paste a public GitHub repo, like <code>github.com/e2b-dev/fragments</code>.</p>');
-    const btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Checking…';
     show(`<p class="rc-sum">Checking <b>${esc(repo)}</b>… this takes about 10 seconds.</p>`);
     try {
       const r = await fetch(`/api/scan?repo=${encodeURIComponent(repo)}`);
@@ -1893,12 +1902,14 @@ __FOOTER__
       const pkgs = (d.outdated || []).map((o) => ({ level: 'warn', file: o.system === 'pypi' ? 'Python packages' : 'package.json', message: `${o.name} ${o.range} → ${o.latest} (${o.behind} major version${o.behind === 1 ? '' : 's'} behind)` }));
       const items = [...facts, ...pkgs];
       const errors = items.filter((f) => f.level === 'error').length;
-      const rows = items.slice(0, 8).map((f) => {
+      const row = (f) => {
         const where = f.file ? `${f.file}${f.line ? ':' + f.line : ''}` : '';
         const msg = f.message || (f.found && f.fix ? `${f.found} → ${f.fix}` : '');
         return `<li><span class="lvl${f.level === 'error' ? '' : ' warn'}">${f.level === 'error' ? 'breaks' : 'outdated'}</span><span class="where">${esc(where)}</span><span class="msg">${esc(msg)}</span></li>`;
-      }).join('');
-      const more = items.length > 8 ? `<p class="rc-sum">…and ${items.length - 8} more.</p>` : '';
+      };
+      const rows = items.slice(0, 3).map(row).join('');
+      const rest = items.slice(3, 80);
+      const more = rest.length ? `<details><summary>Show all ${items.length}</summary><ul>${rest.map(row).join('')}</ul>${items.length > 80 ? `<p class="rc-sum">…and ${items.length - 80} more.</p>` : ''}</details>` : '';
       show(items.length
         ? `<h3>Qurren found ${items.length} thing${items.length === 1 ? '' : 's'} in ${esc(repo)}</h3><p class="rc-sum">${errors ? `${errors} would break something. ` : ''}${pkgs.length ? `${pkgs.length} package${pkgs.length === 1 ? ' is' : 's are'} a major version behind. ` : ''}Checked ${d.files ?? 0} files and ${d.checkedPackages ?? 0} packages${d.partial ? ' (a large repo: part of it)' : ''}.</p><ul>${rows}</ul>${more}<p class="rc-next">Your agent can catch these while it codes: <a href="#install">install Qurren</a> (free, one line).</p>`
         : `<h3>Nothing out of date in ${esc(repo)}</h3><p class="rc-sum">Checked ${d.files ?? 0} files and ${d.checkedPackages ?? 0} packages. <a href="#install">Install Qurren</a> to keep it that way as your agent writes new code.</p>`);
